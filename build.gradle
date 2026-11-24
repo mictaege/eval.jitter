@@ -61,7 +61,7 @@ sourceSets {
         }
     }
     modelTest {
-        compileClasspath += model.compileClasspath + fullOf('model')
+        compileClasspath += model.compileClasspath + fullOf('model') + files(tasks.named("compileModelKotlin"))
         runtimeClasspath += model.runtimeClasspath
         java {
             srcDir 'src/modelTest/java '

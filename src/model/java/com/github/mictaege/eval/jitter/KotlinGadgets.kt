@@ -1,5 +1,6 @@
 package com.github.mictaege.eval.jitter
 
+import com.github.mictaege.jitter.api.Gate
 import com.github.mictaege.jitter.api.OnlyIf
 
 /**
@@ -24,4 +25,15 @@ class KotlinGadgets {
 
     @OnlyIf(Flavour.NASA, Flavour.ROSKOSMOS)
     class NasaRoskosmosGadget
+
+    /**
+     * Block-level flavour gate: the block runs only in the listed flavours;
+     * in every other flavour the stripping removes the whole call.
+     */
+    fun gatedText(): String {
+        var text = "plain"
+        Gate.onlyIf(listOf(Flavour.ESA)) { text = "EU" }
+        Gate.onlyIf(listOf(Flavour.NASA, Flavour.ROSKOSMOS)) { text = "NONE-EU" }
+        return text
+    }
 }
