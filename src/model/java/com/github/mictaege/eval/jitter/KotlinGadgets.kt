@@ -2,6 +2,7 @@ package com.github.mictaege.eval.jitter
 
 import com.github.mictaege.jitter.api.Gate
 import com.github.mictaege.jitter.api.OnlyIf
+import java.util.function.Supplier
 
 /**
  * The Kotlin flavour of the model sources: like the Java sources, the Kotlin
@@ -35,5 +36,15 @@ class KotlinGadgets {
         Gate.onlyIf(listOf(Flavour.ESA)) { text = "EU" }
         Gate.onlyIf(listOf(Flavour.NASA, Flavour.ROSKOSMOS)) { text = "NONE-EU" }
         return text
+    }
+
+    /**
+     * Value-returning gate: the block branch supplies the value in the listed
+     * flavours, the orElse branch in every other flavour. The block argument
+     * is not the last parameter, so it needs an explicit `Supplier` SAM
+     * constructor; the orElse can be the trailing lambda.
+     */
+    fun gatedValueText(): String {
+        return Gate.getOnlyIf(listOf(Flavour.ESA), { "EU" }) { "NONE-EU" }
     }
 }
