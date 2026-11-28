@@ -47,4 +47,22 @@ class KotlinGadgets {
     fun gatedValueText(): String {
         return Gate.getOnlyIf(listOf(Flavour.ESA), { "EU" }) { "NONE-EU" }
     }
+
+    /**
+     * Same gates as [gatedText] / [gatedValueText], written with named parameters
+     * for readability — compiles to the identical call sites.
+     */
+    fun gatedTextNamed(): String {
+        var text = "plain"
+        Gate.onlyIf(flavours = listOf(Flavour.ESA)) { text = "EU" }
+        Gate.onlyIf(flavours = listOf(Flavour.NASA, Flavour.ROSKOSMOS)) { text = "NONE-EU" }
+        return text
+    }
+
+    fun gatedValueTextNamed(): String {
+        return Gate.getOnlyIf(
+            flavours = listOf(Flavour.ESA),
+            then = { "EU" },
+            orElse = { "NONE-EU" })
+    }
 }
