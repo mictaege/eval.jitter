@@ -1,5 +1,5 @@
 group 'io.github.mictaege'
-version '2026.4'
+version '2026.5'
 
 apply plugin: 'java'
 apply plugin: 'jitter'
@@ -27,7 +27,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath group: 'io.github.mictaege', name: 'jitter-plugin', version:'2026.4'
+        classpath group: 'io.github.mictaege', name: 'jitter-plugin', version:'2026.5'
         classpath 'org.openjfx:javafx-plugin:0.1.0'
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21'
     }
