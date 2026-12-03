@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.7
+
+- Expand gate coverage: enum args, switch/when, try-catch, ternary, loops
+
 ## 2026.6
 
 - Fix cross-family dependency versions: reference shared version via project.version instead of hardcoded literals (2026.5 POMs pointed at 2026.4)
