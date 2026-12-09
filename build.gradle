@@ -1,5 +1,5 @@
 group 'io.github.mictaege'
-version '2026.7'
+version '2026.8'
 
 apply plugin: 'java'
 apply plugin: 'jitter'
