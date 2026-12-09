@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.8
+
+- No changes since 2026.7 (version bump for family release)
+
 ## 2026.7
 
 - Expand gate coverage: enum args, switch/when, try-catch, ternary, loops
