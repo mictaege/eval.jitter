@@ -65,4 +65,27 @@ class KotlinGadgets {
             then = { "EU" },
             orElse = { "NONE-EU" })
     }
+
+    /** Value gate as a `when` branch — same as a Java switch expression. */
+    fun gatedInWhen(code: Int): String = when (code) {
+        1 -> Gate.getOnlyIf(listOf(Flavour.ESA), then = { "EU" }, orElse = { "NONE-EU" })
+        else -> "OTHER"
+    }
+
+    /** Value gate inside a try expression. */
+    fun gatedInTry(): String = try {
+        Gate.getOnlyIf(listOf(Flavour.ESA), then = { "EU" }, orElse = { "NONE-EU" })
+    } catch (e: RuntimeException) {
+        "ERR"
+    }
+
+    /** Block gate inside a loop, mutating a captured builder. */
+    fun gatedBlockInLoop(): String {
+        val sb = StringBuilder("plain")
+        for (i in 0..1) {
+            Gate.onlyIf(flavours = listOf(Flavour.ESA)) { sb.append("EU").append(i) }
+            Gate.onlyIf(flavours = listOf(Flavour.NASA, Flavour.ROSKOSMOS)) { sb.append("NONE-EU").append(i) }
+        }
+        return sb.toString()
+    }
 }

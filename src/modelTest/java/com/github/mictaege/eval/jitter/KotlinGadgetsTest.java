@@ -57,4 +57,41 @@ class KotlinGadgetsTest {
         assertThat(new KotlinGadgets().gatedValueTextNamed(), equalTo("NONE-EU"));
     }
 
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedInWhenEu() {
+        assertThat(new KotlinGadgets().gatedInWhen(1), equalTo("EU"));
+        assertThat(new KotlinGadgets().gatedInWhen(2), equalTo("OTHER"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedInWhenNoneEu() {
+        assertThat(new KotlinGadgets().gatedInWhen(1), equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedInTryEu() {
+        assertThat(new KotlinGadgets().gatedInTry(), equalTo("EU"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedInTryNoneEu() {
+        assertThat(new KotlinGadgets().gatedInTry(), equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedBlockInLoopEu() {
+        assertThat(new KotlinGadgets().gatedBlockInLoop(), equalTo("plainEU0EU1"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedBlockInLoopNoneEu() {
+        assertThat(new KotlinGadgets().gatedBlockInLoop(), equalTo("plainNONE-EU0NONE-EU1"));
+    }
+
 }

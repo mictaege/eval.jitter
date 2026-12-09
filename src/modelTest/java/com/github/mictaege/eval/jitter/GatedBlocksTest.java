@@ -58,4 +58,78 @@ class GatedBlocksTest {
         assertThat(new GatedBlocks().gatedPolicy(), instanceOf(GatedBlocks.OtherPolicy.class));
     }
 
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedStringEu() {
+        assertThat(GatedBlocks.GATED_STRING, equalTo("EU"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedStringNoneEu() {
+        assertThat(GatedBlocks.GATED_STRING, equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedRegionEu() {
+        assertThat(GatedBlocks.GatedEnum.REGION.region(), equalTo("EU"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedRegionNoneEu() {
+        assertThat(GatedBlocks.GatedEnum.REGION.region(), equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedInSwitchEu() {
+        assertThat(new GatedBlocks().gatedInSwitch(1), equalTo("EU"));
+        assertThat(new GatedBlocks().gatedInSwitch(2), equalTo("OTHER"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedInSwitchNoneEu() {
+        assertThat(new GatedBlocks().gatedInSwitch(1), equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedInTryCatchEu() {
+        assertThat(new GatedBlocks().gatedInTryCatch(), equalTo("EU"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedInTryCatchNoneEu() {
+        assertThat(new GatedBlocks().gatedInTryCatch(), equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedInTernaryEu() {
+        assertThat(new GatedBlocks().gatedInTernary(true), equalTo("EU"));
+        assertThat(new GatedBlocks().gatedInTernary(false), equalTo("NO"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedInTernaryNoneEu() {
+        assertThat(new GatedBlocks().gatedInTernary(true), equalTo("NONE-EU"));
+    }
+
+    @OnlyIf(Flavour.ESA)
+    @Test
+    void gatedBlockInLoopEu() {
+        assertThat(new GatedBlocks().gatedBlockInLoop(), equalTo("plainEU0EU1"));
+    }
+
+    @OnlyIf({ Flavour.NASA, Flavour.ROSKOSMOS })
+    @Test
+    void gatedBlockInLoopNoneEu() {
+        assertThat(new GatedBlocks().gatedBlockInLoop(), equalTo("plainNONE-EU0NONE-EU1"));
+    }
+
 }

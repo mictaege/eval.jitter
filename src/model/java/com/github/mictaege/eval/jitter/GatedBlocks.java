@@ -64,4 +64,51 @@ public class GatedBlocks {
 
     }
 
+    public static String GATED_STRING = Gate.getOnlyIf(List.of(Flavour.ESA), () -> "EU", () -> "NONE-EU");
+
+    public enum GatedEnum {
+        REGION(Gate.getOnlyIf(List.of(Flavour.ESA), () -> "EU", () -> "NONE-EU"));
+
+        private final String region;
+
+        private GatedEnum(final String region) {
+            this.region = region;
+        }
+
+        public String region() {
+            return region;
+        }
+    }
+
+    public String gatedInSwitch(final int code) {
+        return switch (code) {
+            case 1 -> Gate.getOnlyIf(List.of(Flavour.ESA), () -> "EU", () -> "NONE-EU");
+            default -> "OTHER";
+        };
+    }
+
+    public String gatedInTryCatch() {
+        try {
+            return Gate.getOnlyIf(List.of(Flavour.ESA), () -> "EU", () -> "NONE-EU");
+        } catch (final RuntimeException e) {
+            return "ERR";
+        }
+    }
+
+    public String gatedInTernary(final boolean flag) {
+        return flag
+                ? Gate.getOnlyIf(List.of(Flavour.ESA), () -> "EU", () -> "NONE-EU")
+                : "NO";
+    }
+
+    public String gatedBlockInLoop() {
+        final StringBuilder sb = new StringBuilder("plain");
+        for (int i = 0; i < 2; i++) {
+            final int j = i;
+            Gate.onlyIf(List.of(Flavour.ESA), () -> sb.append("EU").append(j));
+            Gate.onlyIf(List.of(Flavour.NASA, Flavour.ROSKOSMOS), () -> sb.append("NONE-EU").append(j));
+        }
+        return sb.toString();
+    }
+
 }
